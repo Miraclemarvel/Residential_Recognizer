@@ -11,14 +11,15 @@
 
 class PGSQL{
 public:
-	PGSQL(const std::string& connString);			 // ¹¹Ôìº¯Êı
-	std::string getConnectionString() const;		 // »ñÈ¡Êı¾İ¿âÁ¬½Ó
-	void saveToDatabase(GDALDataset* poDS);			 // ±£´æÊı¾İµ½Êı¾İ¿â
-	void fliter(const std::string& outputFilePath);  // ¹ıÂË½á¹û£¬Êä³ö×îÖÕ·ÖÀàÎÄ¼ş
+	PGSQL(const std::string& connString);			 // æ„é€ å‡½æ•°
+	std::string getConnectionString() const;		 // è·å–æ•°æ®åº“è¿æ¥
+	void saveToDatabase(GDALDataset* poDS);			 // ä¿å­˜æ•°æ®åˆ°æ•°æ®åº“
+	void fliter(const std::string& outputFilePath);  // è¿‡æ»¤ç»“æœï¼Œè¾“å‡ºæœ€ç»ˆåˆ†ç±»æ–‡ä»¶
 private:
-	std::string msConnString;						 // Êı¾İ¿âÁ¬½Ó×Ö·û´®
-	void dropTableIfExists(const std::string& tableName);// É¾³ı±í(ÒÑ´æÔÚ)
-	void createSpatialIndex();						 // ´´½¨¿Õ¼äË÷Òı
-	void dissolve(const std::string& outputFilePath);// ºÏ²¢Ïà½»ÒªËØ
+	std::string msConnString;						 // æ•°æ®åº“è¿æ¥å­—ç¬¦ä¸²
+	std::string getLibpqConnectionString() const;
+	void dropTableIfExists(const std::string& tableName);// åˆ é™¤è¡¨(å·²å­˜åœ¨)
+	void createSpatialIndex();						 // åˆ›å»ºç©ºé—´ç´¢å¼•
+	void dissolve(const std::string& outputFilePath);// åˆå¹¶ç›¸äº¤è¦ç´ 
 };
 

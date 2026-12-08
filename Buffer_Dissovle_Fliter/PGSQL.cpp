@@ -147,10 +147,15 @@ std::string PGSQL::getConnectionString() const {
 	return msConnString;
 }
 
+std::string PGSQL::getLibpqConnectionString() const {
+	// The PG: prefix is specific to GDAL.
+	return msConnString.substr(3);
+}
+
 // 删除表(覆盖表的接口有问题，只能先删除再创建）
 void PGSQL::dropTableIfExists(const std::string& tableName) {
 
-	pqxx::connection conn("dbname=db_test user=postgres password=190475");
+	pqxx::connection conn(getLibpqConnectionString());
 	pqxx::work txn(conn);
 
 	std::string sql = "DROP TABLE IF EXISTS " + tableName + " CASCADE;";
@@ -163,7 +168,7 @@ void PGSQL::dropTableIfExists(const std::string& tableName) {
 void PGSQL::createSpatialIndex() {
 	std::string tableName = "buffer";
 
-	pqxx::connection conn("dbname=db_test user=postgres password=190475");
+	pqxx::connection conn(getLibpqConnectionString());
 	pqxx::work txn(conn);
 
 	std::string sql = "CREATE INDEX " + tableName + "_geom_idx ON " + tableName + " USING GIST (wkb_geometry);";
@@ -180,7 +185,7 @@ void PGSQL::dissolve(const std::string& outputFilePath) {
 	
 	try {
 		// 连接到 PostgreSQL 数据库
-		PGconn* conn = PQconnectdb(connectionString.substr(3, connectionString.length() - 3).c_str());
+		PGconn* conn = PQconnectdb(getLibpqConnectionString().c_str());
 		if (PQstatus(conn) != CONNECTION_OK) {
 			throw std::runtime_error("Failed to connect to the database: " + std::string(PQerrorMessage(conn)));
 		}
